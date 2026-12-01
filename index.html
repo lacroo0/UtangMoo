@@ -1,235 +1,367 @@
-
 <!DOCTYPE html>
+
 <html lang="en">
 
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>UtangMoo</title>
-    <link rel="stylesheet" href="styles.css">
-    <link rel="stylesheet" href="https://unpkg.com/simpledotcss/simple.min.css">
-    <link rel="stylesheet" href="https://unpkg.com/simpledotcss/simple.css">
 
-    <!-- Google Fonts: Jersey 10 -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Jersey+10&display=swap" rel="stylesheet">
+<meta charset="UTF-8">
 
-    <!-- Google Fonts: Space Mono -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <!-- Favicon -->
-    <link rel="icon" type="image/x-icon" href="./media/pavicon.ico">
+<title>UtangMoo</title>
 
-    <!-- EmailJS -->
-    <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+<link rel="stylesheet" href="styles.css">
 
-    <script>
-        (function () {
-            emailjs.init({
-                publicKey: "6kcpS3Q6h8mUv1kDK",
-            });
-        })();
-    </script>
+<link rel="stylesheet" href="https://unpkg.com/simpledotcss/simple.min.css">
+<link rel="stylesheet" href="https://unpkg.com/simpledotcss/simple.css">
+
+<!-- Google Fonts: Jersey 10 -->
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Jersey+10&display=swap" rel="stylesheet">
+
+<!-- Google Fonts: Space Mono -->
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+
+<!-- Favicon -->
+
+<link rel="icon" type="image/x-icon" href="./media/pavicon.ico">
+
+<!-- EmailJS -->
+
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+
+<script>
+
+(function () {
+
+emailjs.init({
+
+publicKey: "6kcpS3Q6h8mUv1kDK",
+
+});
+
+})();
+
+</script>
 
 </head>
 
 <body>
 
-    <!-- HEADER -->
-    <header id="header">
-        <h2>UtangMoo</h2> <!--title-->
-        <h4>Listahan para sa mga MANGUNGUTANG!!!</h4>
+<!-- HEADER -->
 
-        <br>
+<header id="header">
 
-        <p id="aboutButton">ⓘ</p>
+<h2>UtangMoo</h2> <!--title-->
+<h4>Listahan para sa mga MANGUNGUTANG!!!</h4>
 
-        <!-- ABOUT SECTION -->
-        <div id="aboutSection">
+<br>
 
-            <h3>ABOUT</h3>
+<p id="aboutButton">ⓘ</p>
 
-            <h4>Notice:</h4>
+<!-- ABOUT SECTION -->
 
-            <br>
+<div id="aboutSection">
 
-            This website does not collect, store, or transmit any personal data to any server or third party.
+<h3>ABOUT</h3>
 
-            All information inputted or recorded here is stored locally in your browser and remains entirely on your
-            device. The data is only visible and accessible to you, and you may delete it at any time using the provided
-            options.
+<h4>Notice:</h4>
 
-            This site is built with privacy and transparency in mind, in accordance with the principles of
-            <i>
-                <a href="https://privacy.gov.ph/data-privacy-act/">
-                    the Data Privacy Act of 2012 (RA 10173).
-                </a>
-            </i>
+<br>
 
-            <br>
+This website does not collect, store, or transmit any personal data to any server or third party.
 
-            <div>
-                <h3>Developed by Albon, Caluya, Esguerra, Martinez, Ramos</h3>
-            </div>
+All information inputted or recorded here is stored locally in your browser and remains entirely on your
+device. The data is only visible and accessible to you, and you may delete it at any time using the provided
+options.
+This site is built with privacy and transparency in mind, in accordance with the principles of
 
-            <!-- FEEDBACK SECTION -->
-            <section>
+<i>
 
-                <div>
+<a href="https://privacy.gov.ph/data-privacy-act/">
 
-                    <fieldset class="feedbackFieldset">
+the Data Privacy Act of 2012 (RA 10173).
 
-                        <legend>Comments & Suggestions</legend>
+</a>
 
-                        <form id="feedbackForm">
+</i>
 
-                            <label for="feedbackname">Name</label>
+<br>
 
-                            <input
-                                id="feedbackname"
-                                type="text"
-                                name="name"
-                                placeholder="ex. chocoacocoa"
-                            >
+<div>
 
-                            <label for="feedbackemail">Email</label>
+<h3>Developed by Albon, Caluya, Esguerra, Martinez, Ramos</h3>
 
-                            <input
-                                id="feedbackemail"
-                                type="email"
-                                placeholder="user@user.com"
-                                name="email"
-                            >
+</div>
 
-                            <label for="feedbackFeedback">
-                                Suggestion/Comment
-                            </label>
+<!-- FEEDBACK SECTION -->
 
-                            <textarea
-                                name="userComment"
-                                id="feedbackFeedback"
-                            ></textarea>
+<section>
 
-                        </form>
+<div>
 
-                        <button id="feedbackSubmit" type="button">
-                            Submit
-                        </button>
+<fieldset class="feedbackFieldset">
 
-                    </fieldset>
+<legend>Comments & Suggestions</legend>
 
-                </div>
+<form id="feedbackForm">
 
-            </section>
+<label for="feedbackname">Name</label>
 
-        </div>
+<input
 
-    </header>
+id="feedbackname"
+type="text"
 
+name="name"
 
-    <!-- MAIN CONTENT -->
-    <main id="main">
+placeholder="ex. chocoacocoa"
 
-        <!-- ADD NEW UTANG -->
-        <fieldset>
+>
 
-            <legend>
-                <b>Add New Utang</b>
-            </legend>
+<label for="feedbackemail">Email</label>
 
-            <form id="debtForm">
+<input
 
-                <label for="namer">Name</label>
+id="feedbackemail"
 
-                <input
-                    type="text"
-                    name="name"
-                    id="namer"
-                    required
-                >
+type="email"
 
-                <label for="contactNumber">Contact Number</label>
+placeholder="user@user.com"
 
-                <input
-                    type="text"
-                    name="contactNumber"
-                    id="contactNumber"
-                    required
-                >
+name="email"
 
-                <label for="amount">Amount (Peso/Php)</label>
+>
 
-                <input
-                    type="number"
-                    name="amount"
-                    id="amount"
-                    min="0.01"
-                    step="0.01"
-                    required
-                >
+<label for="feedbackFeedback">
 
-                <label for="date">Date</label>
+Suggestion/Comment
 
-                <input
-                    type="date"
-                    name="date"
-                    id="date"
-                    required
-                >
+</label>
 
-                <label for="description">Description</label>
+<textarea
 
-                <textarea
-                    name="description"
-                    id="description"
-                ></textarea>
+name="userComment"
 
-                <button id="addDebt" type="button">
-                    Add Debt
-                </button>
+id="feedbackFeedback"
 
-                <button id="clear" type="button">
-                    Clear
-                </button>
+></textarea>
 
-            </form>
+</form>
 
-        </fieldset>
+<button id="feedbackSubmit" type="button">
 
+Submit
 
-        <!-- TOTAL DEBT AND BORROWING RECORDS -->
-        <fieldset>
+</button>
 
-            <legend>
-                <i>
-                    <b>
-                        Total Debt:
-                        <span id="totalDebt">₱0.00</span>
-                    </b>
-                </i>
-            </legend>
+</fieldset>
 
-            <button id="deleteData" type="button">
-                All Paid
-            </button>
+</div>
 
-            <!-- BORROWING RECORDS -->
-            <div id="loggers">
+</section>
 
-                <!-- JavaScript displays borrowing records here -->
+</div>
 
-            </div>
+</header>
 
-        </fieldset>
+<!-- MAIN CONTENT -->
 
-    </main>
+<main id="main">
 
+<!-- ADD NEW UTANG -->
+<fieldset>
 
-    <!-- JAVASCRIPT -->
-    <script src="script.js"></script>
+<legend>
+
+<b>Add New Utang</b>
+
+</legend>
+
+<form id="debtForm">
+
+<label for="namer">Name</label>
+
+<input
+
+type="text"
+
+name="name"
+
+id="namer"
+
+required
+
+>
+
+<label for="contactNumber">Contact Number</label>
+
+<input
+
+type="text"
+
+name="contactNumber"
+
+id="contactNumber"
+
+required
+
+>
+
+<label for="amount">Amount (Peso/Php)</label>
+
+<input
+
+type="number"
+
+name="amount"
+
+id="amount"
+
+min="0.01"
+
+step="0.01"
+
+required
+
+>
+
+<label for="date">Date</label>
+
+<input
+
+type="date"
+
+name="date"
+
+id="date"
+
+required
+
+>
+
+<label for="description">Description</label>
+
+<textarea
+
+name="description"
+
+id="description"
+
+></textarea>
+
+<button id="addDebt" type="button">
+
+Add Debt
+
+</button>
+
+<button id="clear" type="button">
+
+Clear
+
+</button>
+
+</form>
+
+</fieldset>
+
+<!-- INSTALLMENT PLAN GENERATOR: ADDED DIRECTLY UNDER ADD NEW UTANG -->
+
+<fieldset id="installmentGenerator">
+
+  <legend><b>Installment Plan Generator</b></legend>
+
+  <p>
+    Generate different combinations of installment amounts that add up to a borrower's accumulated debt.
+    The order of the payments does not matter.
+  </p>
+
+  <label for="installmentBorrower">Select Borrower</label>
+  <select id="installmentBorrower">
+    <option value="">No borrowers available</option>
+  </select>
+
+  <p>
+    <b>Outstanding Debt:</b>
+    <span id="installmentDebt">₱0.00</span>
+  </p>
+
+  <label for="installmentAmounts">Available Installment Amounts (₱)</label>
+  <input
+    type="text"
+    id="installmentAmounts"
+    value="100, 200, 300, 400, 500"
+    placeholder="Example: 100, 200, 300"
+  >
+  <small>Separate each amount with a comma.</small>
+
+  <label for="maxInstallments">Maximum Number of Installments</label>
+  <select id="maxInstallments">
+    <option value="2">2</option>
+    <option value="3" selected>3</option>
+    <option value="4">4</option>
+    <option value="5">5</option>
+    <option value="6">6</option>
+    <option value="8">8</option>
+    <option value="10">10</option>
+  </select>
+
+  <button type="button" id="generateInstallments">Generate Plans</button>
+
+  <p id="installmentMessage" aria-live="polite"></p>
+  <div id="installmentResults"></div>
+
+</fieldset>
+
+<!-- TOTAL DEBT AND BORROWING RECORDS -->
+
+<fieldset>
+
+<legend>
+
+<i>
+
+<b>
+
+Total Debt:
+
+<span id="totalDebt">₱0.00</span>
+
+</b>
+
+</i>
+
+</legend>
+
+<button id="deleteData" type="button">
+
+All Paid
+
+</button>
+
+<!-- BORROWING RECORDS -->
+
+<div id="loggers">
+<!-- JavaScript displays borrowing records here -->
+
+</div>
+
+</fieldset>
+
+</main>
+
+<!-- JAVASCRIPT -->
+
+<script src="script.js"></script>
 
 </body>
 
