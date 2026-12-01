@@ -22,7 +22,6 @@ footer {
   bottom: 0;
   width: 100vw;
 }
-
 .nyf {
   display: flex;
   flex-direction: column;
@@ -52,7 +51,6 @@ footer {
 .nyf img {
   width: 60vmin;
 }
-
 .loggers {
   padding-top: 10px;
 }
@@ -75,7 +73,6 @@ header h4{
 
 body{
   background-color: #0a0a0a;
-
   background-image: radial-gradient(
     circle,
     rgba(255, 255, 255,0.12) 1px,
@@ -97,7 +94,6 @@ textarea,
 button {
   font-family:'Jersey 10', 'Share Tech Mono', monospace;
 }
-
 #aboutButton {
   cursor: pointer;
   font-size: 2em;
@@ -111,8 +107,6 @@ button {
   padding-inline: 10px;
   user-select: none;
 }
-
-
 #aboutSection {
   font-family:'Jersey 10', 'Share Tech Mono', monospace;
   position: fixed;
@@ -144,7 +138,6 @@ button {
   backdrop-filter: blur(20px);
   -webkit-backdrop-filter: blur(20px);
   border: 1px solid rgba(255, 255, 255, 0.3);
-
   position: fixed;
   width: 100vw;
   height: 100vh;
@@ -166,7 +159,6 @@ button {
   align-items: center;
   flex-direction: column;
 }
-
 @media only screen and (min-width: 1024px) {
   #aboutSection{
     z-index: 99;
@@ -194,7 +186,6 @@ button {
     flex: auto;
     flex-direction: column;
   }
-
   #loggers > fieldset{
     flex-direction: row;
   }
@@ -218,4 +209,49 @@ button {
     background-color: white;
     color: black;
   }
+}
+
+/* Installment generator: small additions only; existing site styling is unchanged. */
+#installmentGenerator {
+  min-width: 0;
+}
+
+#installmentGenerator p {
+  line-height: 1.4;
+  margin-top: 0.5rem;
+  margin-bottom: 0.5rem;
+}
+
+#installmentGenerator small {
+  display: block;
+  opacity: 0.75;
+  margin-top: 0.25rem;
+}
+
+#installmentGenerator input,
+#installmentGenerator select {
+  width: 100%;
+}
+
+#installmentResults {
+  margin-top: 0.75rem;
+}
+
+.installment-plan {
+  border: 1px solid currentColor;
+  border-radius: 6px;
+  padding: 0.75rem;
+  margin: 0.75rem 0;
+}
+
+.installment-plan p {
+  margin: 0.35rem 0;
+}
+
+.installment-plan button {
+  margin-top: 0.5rem;
+}
+
+.installment-payments {
+  overflow-wrap: anywhere;
 }
