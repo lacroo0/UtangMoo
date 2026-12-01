@@ -1,10 +1,11 @@
+
 // ============================================================
 // LOCAL STORAGE
 // ============================================================
 
 let data = JSON.parse(localStorage.getItem("userData")) || [];
 
-// Remove the old blank placeholder from your previous version
+// Remove old blank placeholders
 data = data.filter(item =>
   item &&
   item.name &&
@@ -13,6 +14,17 @@ data = data.filter(item =>
 );
 
 localStorage.setItem("userData", JSON.stringify(data));
+
+// Store selected installment plans
+let selectedPlans = JSON.parse(
+  localStorage.getItem("selectedInstallmentPlans")
+) || {};
+
+// Get a consistent borrower key
+function getBorrowerKey(name) {
+  return name.trim().toLowerCase();
+}
+
 
 // ============================================================
 // DOM ELEMENTS
@@ -25,21 +37,17 @@ const contactNumber = document.getElementById("contactNumber");
 const amount = document.getElementById("amount");
 const date = document.getElementById("date");
 const description = document.getElementById("description");
+
 const addDebt = document.getElementById("addDebt");
 const clear = document.getElementById("clear");
 const deleteData1 = document.getElementById("deleteData");
 
 let totalDebt = document.getElementById("totalDebt");
-
-let logField = document.getElementById("logField");
 let loggers = document.getElementById("loggers");
 
 let header = document.getElementById("header");
 let aboutSection = document.getElementById("aboutSection");
 let aboutButton = document.getElementById("aboutButton");
-let paidVerify = document.getElementById("paidVerify");
-let paidYes = document.getElementById("paidYes");
-let paidNo = document.getElementById("paidNo");
 
 // Installment generator elements
 const installmentBorrower = document.getElementById("installmentBorrower");
@@ -49,6 +57,7 @@ const maxInstallments = document.getElementById("maxInstallments");
 const generateInstallmentsButton = document.getElementById("generateInstallments");
 const installmentMessage = document.getElementById("installmentMessage");
 const installmentResults = document.getElementById("installmentResults");
+const selectedPlanMessage = document.getElementById("selectedPlanMessage");
 
 
 // ============================================================
@@ -61,6 +70,7 @@ function calculateDebt(amounts, index = amounts.length - 1) {
 
   // BASE CASE
   // Stops recursion when there are no more amounts to add
+
   if (index < 0) {
     return 0;
   }
@@ -80,6 +90,7 @@ function calculateDebt(amounts, index = amounts.length - 1) {
 function getBorrowerTotal(name) {
 
   // Get all borrowing amounts belonging to the borrower
+
   const borrowerDebts = data
     .filter(item =>
       item.name.trim().toLowerCase() ===
@@ -100,6 +111,7 @@ function getBorrowerTotal(name) {
 function totalDebtResponse() {
 
   // Get all borrowing amounts
+
   const allDebts = data.map(item => Number(item.amount));
 
   // Calculate total using recursion
@@ -122,6 +134,7 @@ function totalDebtResponse() {
 // ============================================================
 
 function markAsPaid(id) {
+
   const debt = data.find(item => item.id === id);
 
   if (!debt) return;
@@ -142,6 +155,7 @@ function markAsPaid(id) {
   }
 }
 
+
 // ============================================================
 // EVENT LISTENERS FOR PAID BUTTONS
 // ============================================================
@@ -161,6 +175,7 @@ function setupEventListeners() {
   });
 
 }
+
 
 // ============================================================
 // ABOUT SECTION
@@ -184,6 +199,7 @@ function about() {
 
 }
 
+
 // ============================================================
 // DELETE ALL DATA
 // ============================================================
@@ -196,7 +212,16 @@ function deleteAll() {
 
       data = [];
 
+      // Clear debt records
       localStorage.setItem("userData", JSON.stringify(data));
+
+      // Clear selected installment plans
+      selectedPlans = {};
+
+      localStorage.setItem(
+        "selectedInstallmentPlans",
+        JSON.stringify(selectedPlans)
+      );
 
       load();
 
@@ -205,6 +230,7 @@ function deleteAll() {
   });
 
 }
+
 
 // ============================================================
 // REUSABLE ONCLICK FUNCTION
@@ -224,6 +250,7 @@ function onclick(a, funct) {
 function clearForm() {
 
   onclick(clear, function () {
+
     namer.value = "";
     contactNumber.value = "";
     amount.value = "";
@@ -248,7 +275,49 @@ function load() {
   for (let i = 0; i < data.length; i++) {
 
     // Get the current borrower's accumulated debt
+
     const borrowerTotal = getBorrowerTotal(data[i].name);
+
+    // Get the selected plan for this borrower
+
+    const borrowerKey = getBorrowerKey(data[i].name);
+    const selectedPlan = selectedPlans[borrowerKey];
+
+    let selectedPlanHTML = "";
+
+    // Only display the plan if its total still matches the debt
+
+    if (
+      selectedPlan &&
+      selectedPlan.totalCents === Math.round(borrowerTotal * 100)
+    ) {
+
+      const payments = selectedPlan.payments
+        .map(value => "₱" + (value / 100).toLocaleString("en-PH", {
+          minimumFractionDigits: 2,
+          maximumFractionDigits: 2
+        }))
+        .join(" + ");
+
+      selectedPlanHTML = `
+        <div class="selected-plan">
+
+          <h6>Chosen Installment Plan:</h6>
+
+          <p>${payments}</p>
+
+          <p>
+            Total: ₱${(selectedPlan.totalCents / 100).toLocaleString("en-PH", {
+              minimumFractionDigits: 2,
+              maximumFractionDigits: 2
+            })}
+          </p>
+
+        </div>
+      `;
+    }
+
+    // Display borrowing record
 
     loggers.innerHTML += `
 
@@ -267,6 +336,7 @@ function load() {
           <h6 id="borrowedDate">
             Date: ${data[i].date}
           </h6>
+
           <h6>
             Description: ${data[i].description}
           </h6>
@@ -275,6 +345,8 @@ function load() {
             Accumulated Debt:
             <u>₱${borrowerTotal.toLocaleString("en-PH")}</u>
           </h6>
+
+          ${selectedPlanHTML}
 
         </div>
 
@@ -303,6 +375,7 @@ function load() {
   setupEventListeners();
 
   // Refresh installment generator borrower list
+
   populateInstallmentBorrowers();
 
 }
@@ -323,6 +396,7 @@ function newUtang() {
     const descValue = description.value.trim();
 
     // Validate required fields
+
     if (!nameValue || !amountValue || !dateValue || !contactNumberValue) {
 
       alert("Please fill in all required fields!");
@@ -333,8 +407,10 @@ function newUtang() {
 
     // Validate amount
 
-    if (!Number.isFinite(Number(amountValue)) ||
-        Number(amountValue) <= 0) {
+    if (
+      !Number.isFinite(Number(amountValue)) ||
+      Number(amountValue) <= 0
+    ) {
 
       alert("Please enter a valid borrowing amount!");
 
@@ -349,6 +425,7 @@ function newUtang() {
       : 1;
 
     // Create new borrowing record
+
     const newEntry = {
 
       name: nameValue,
@@ -375,6 +452,7 @@ function newUtang() {
     load();
 
     // Clear form after adding
+
     namer.value = "";
     contactNumber.value = "";
     amount.value = "";
@@ -390,8 +468,10 @@ function newUtang() {
 // INSTALLMENT PLAN GENERATOR — COMBINATION
 // ============================================================
 
-// Get each distinct borrower name from the existing records.
+// Get each distinct borrower name from existing records
+
 function populateInstallmentBorrowers() {
+
   const previousName = installmentBorrower.value;
 
   const borrowerNames = [...new Set(
@@ -401,36 +481,58 @@ function populateInstallmentBorrowers() {
   installmentBorrower.innerHTML = "";
 
   if (borrowerNames.length === 0) {
+
     const option = document.createElement("option");
+
     option.value = "";
     option.textContent = "No borrowers available";
+
     installmentBorrower.appendChild(option);
+
     installmentDebt.textContent = "₱0.00";
     installmentResults.innerHTML = "";
+    installmentMessage.textContent = "";
+    selectedPlanMessage.textContent = "";
+
     return;
   }
 
   borrowerNames.forEach(name => {
+
     const option = document.createElement("option");
+
     option.value = name;
     option.textContent = name;
+
     installmentBorrower.appendChild(option);
+
   });
 
   if (borrowerNames.includes(previousName)) {
+
     installmentBorrower.value = previousName;
+
   }
 
   updateInstallmentDebt();
+
 }
 
-// Show the selected borrower's accumulated debt.
+
+// ============================================================
+// UPDATE SELECTED BORROWER'S DEBT
+// ============================================================
+
 function updateInstallmentDebt() {
+
   const selectedName = installmentBorrower.value;
 
   if (!selectedName) {
+
     installmentDebt.textContent = "₱0.00";
+
     return;
+
   }
 
   const debt = getBorrowerTotal(selectedName);
@@ -442,10 +544,17 @@ function updateInstallmentDebt() {
 
   installmentResults.innerHTML = "";
   installmentMessage.textContent = "";
+  selectedPlanMessage.textContent = "";
+
 }
 
-// Read and validate the installment amounts entered by the user.
+
+// ============================================================
+// READ AND VALIDATE INSTALLMENT AMOUNTS
+// ============================================================
+
 function readInstallmentAmounts() {
+
   const amounts = installmentAmounts.value
     .split(",")
     .map(value => Number(value.trim()));
@@ -454,87 +563,179 @@ function readInstallmentAmounts() {
     amounts.length === 0 ||
     amounts.some(value => !Number.isFinite(value) || value <= 0)
   ) {
+
     throw new Error("Enter valid amounts separated by commas.");
+
   }
 
-  // Remove duplicate values and sort from smallest to largest.
+  // Remove duplicate values and sort from smallest to largest
+
   return [...new Set(amounts.map(value => Math.round(value * 100)))]
     .sort((a, b) => a - b);
+
 }
+
+
+// ============================================================
+// FIND INSTALLMENT COMBINATIONS
+// ============================================================
 
 /*
   Combination generator with repetition.
 
-  It finds groups of installment amounts that add up exactly to the
-  borrower's debt. Repeated values are allowed (for example, 500 + 500).
+  It finds groups of installment amounts that add up exactly to
+  the borrower's debt.
 
-  startIndex prevents reversed duplicates:
-  100 + 500 is generated, but 500 + 100 is not generated again.
+  Repeated values are allowed.
 
-  Amounts are handled as cents to avoid common decimal precision errors.
+  startIndex prevents reversed duplicates.
+
+  Amounts are handled as cents to avoid decimal precision errors.
 */
-function findInstallmentCombinations(targetAmount, availableAmounts, maxCount, limit = 30) {
+
+function findInstallmentCombinations(
+  targetAmount,
+  availableAmounts,
+  maxCount,
+  limit = 30
+) {
+
   const combinations = [];
+
   const targetCents = Math.round(targetAmount * 100);
 
   function search(startIndex, remaining, currentCombination) {
+
     if (combinations.length >= limit) return;
 
+    // BASE CASE: exact amount found
+
     if (remaining === 0) {
+
       if (currentCombination.length > 0) {
+
         combinations.push([...currentCombination]);
+
       }
+
       return;
+
     }
+
+    // Stop if maximum number of installments is reached
 
     if (currentCombination.length >= maxCount) return;
 
+    // RECURSIVE CASE
+
     for (let i = startIndex; i < availableAmounts.length; i++) {
+
       const currentAmount = availableAmounts[i];
 
       if (currentAmount > remaining) break;
 
       currentCombination.push(currentAmount);
 
-      // Pass i again to allow the same amount to be used more than once.
+      // Pass i again to allow repeated amounts
+
       search(i, remaining - currentAmount, currentCombination);
+
+      // BACKTRACKING
 
       currentCombination.pop();
 
       if (combinations.length >= limit) return;
+
     }
+
   }
 
   search(0, targetCents, []);
+
   return combinations;
+
 }
 
-// Generate all matching plans and display the results.
+
+// ============================================================
+// SELECT INSTALLMENT PLAN
+// ============================================================
+
+function chooseInstallmentPlan(name, combination, targetDebt) {
+
+  const borrowerKey = getBorrowerKey(name);
+
+  // Save the selected plan
+
+  selectedPlans[borrowerKey] = {
+
+    payments: [...combination],
+    totalCents: Math.round(targetDebt * 100)
+
+  };
+
+  // Save selected plan to LocalStorage
+
+  localStorage.setItem(
+    "selectedInstallmentPlans",
+    JSON.stringify(selectedPlans)
+  );
+
+  // Refresh borrowing records
+
+  load();
+
+  // Display confirmation
+
+  selectedPlanMessage.textContent =
+    `Plan successfully selected for ${name}!`;
+
+}
+
+
+// ============================================================
+// GENERATE AND DISPLAY INSTALLMENT PLANS
+// ============================================================
+
 function generateInstallmentPlans() {
+
   const selectedName = installmentBorrower.value;
 
   if (!selectedName) {
+
     installmentMessage.textContent = "Please add a borrower first.";
     installmentResults.innerHTML = "";
+
     return;
+
   }
 
   const targetDebt = getBorrowerTotal(selectedName);
 
   if (targetDebt <= 0) {
-    installmentMessage.textContent = "This borrower has no outstanding debt.";
+
+    installmentMessage.textContent =
+      "This borrower has no outstanding debt.";
+
     installmentResults.innerHTML = "";
+
     return;
+
   }
 
   let availableAmounts;
 
   try {
+
     availableAmounts = readInstallmentAmounts();
+
   } catch (error) {
+
     installmentMessage.textContent = error.message;
     installmentResults.innerHTML = "";
+
     return;
+
   }
 
   const maxCount = Number(maxInstallments.value);
@@ -546,25 +747,82 @@ function generateInstallmentPlans() {
   );
 
   installmentResults.innerHTML = "";
+  selectedPlanMessage.textContent = "";
 
   if (combinations.length === 0) {
+
     installmentMessage.textContent =
       "No exact payment plans found. Try different installment amounts or allow more installments.";
+
     return;
+
   }
 
   installmentMessage.textContent =
-    `Found ${combinations.length}${combinations.length === 30 ? " or more" : ""} possible plan(s).`;
+    `Found ${combinations.length}${combinations.length === 30 ? " or more" : ""} possible plan(s). Click a plan to select it.`;
+
+  // Get previously selected plan for this borrower
+
+  const borrowerKey = getBorrowerKey(selectedName);
+  const savedPlan = selectedPlans[borrowerKey];
+
+  // Display each generated combination
 
   combinations.forEach((combination, index) => {
+
     const plan = document.createElement("div");
-    plan.className = "installment-plan";
+
+    // Check whether this plan is already selected
+
+    const isSelected =
+      savedPlan &&
+      savedPlan.totalCents === Math.round(targetDebt * 100) &&
+      JSON.stringify(savedPlan.payments) === JSON.stringify(combination);
+
+    plan.className = isSelected
+      ? "installment-plan selected"
+      : "installment-plan";
+
+    // Make the plan keyboard accessible
+
+    plan.setAttribute("role", "button");
+    plan.setAttribute("tabindex", "0");
+    plan.setAttribute("aria-pressed", isSelected ? "true" : "false");
+
+    // Click to select this plan
+
+    plan.addEventListener("click", function () {
+
+      chooseInstallmentPlan(selectedName, combination, targetDebt);
+
+    });
+
+    // Allow keyboard selection using Enter or Space
+
+    plan.addEventListener("keydown", function (event) {
+
+      if (event.key === "Enter" || event.key === " ") {
+
+        event.preventDefault();
+
+        chooseInstallmentPlan(selectedName, combination, targetDebt);
+
+      }
+
+    });
+
+    // Plan title
 
     const title = document.createElement("h4");
+
     title.textContent = `Plan ${index + 1}`;
 
+    // Payment amounts
+
     const payments = document.createElement("p");
+
     payments.className = "installment-payments";
+
     payments.textContent = combination
       .map(amount => "₱" + (amount / 100).toLocaleString("en-PH", {
         minimumFractionDigits: 2,
@@ -572,30 +830,54 @@ function generateInstallmentPlans() {
       }))
       .join(" + ");
 
+    // Total amount
+
     const total = document.createElement("p");
-    total.textContent = "Total: " + "₱" + (
+
+    total.textContent = "Total: ₱" + (
       combination.reduce((sum, amount) => sum + amount, 0) / 100
     ).toLocaleString("en-PH", {
       minimumFractionDigits: 2,
       maximumFractionDigits: 2
     });
 
+    // Number of payments
+
     const count = document.createElement("p");
+
     count.textContent = `Number of payments: ${combination.length}`;
+
+    // Selection indicator
+
+    const selectionStatus = document.createElement("p");
+
+    selectionStatus.textContent = isSelected
+      ? "Currently Selected"
+      : "Click to Select";
+
+    // Append elements to plan
 
     plan.appendChild(title);
     plan.appendChild(payments);
     plan.appendChild(total);
     plan.appendChild(count);
+    plan.appendChild(selectionStatus);
 
     installmentResults.appendChild(plan);
+
   });
+
 }
 
 
-//USERFEEDBACK FUNCTIONS
-const feedbackButton = document.getElementById('feedbackSubmit');
-function sendFeedback(){
+// ============================================================
+// USER FEEDBACK FUNCTIONS
+// ============================================================
+
+const feedbackButton = document.getElementById("feedbackSubmit");
+
+function sendFeedback() {
+
   const feedbackParams = {
 
     feedbackname: document.getElementById("feedbackname").value,
@@ -605,12 +887,15 @@ function sendFeedback(){
     feedbackFeedback: document.getElementById("feedbackFeedback").value
 
   };
+
   emailjs.send("service_rr839h4", "template_g0j8rc3", feedbackParams)
+
     .then(() => {
 
       alert("Thank you for your feedback!");
 
     })
+
     .catch(error => {
 
       console.error("Feedback sending failed:", error);
@@ -627,6 +912,7 @@ feedbackButton.addEventListener("click", () => {
 
 });
 
+
 // ============================================================
 // INITIALIZE FUNCTIONS
 // ============================================================
@@ -642,5 +928,13 @@ load();
 newUtang();
 
 // Installment generator events
-installmentBorrower.addEventListener("change", updateInstallmentDebt);
-generateInstallmentsButton.addEventListener("click", generateInstallmentPlans);
+
+installmentBorrower.addEventListener(
+  "change",
+  updateInstallmentDebt
+);
+
+generateInstallmentsButton.addEventListener(
+  "click",
+  generateInstallmentPlans
+);

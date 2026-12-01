@@ -171,6 +171,7 @@ button {
 
 /* DESKTOP LAYOUT */
 @media only screen and (min-width: 1024px) {
+
   #aboutSection {
     z-index: 99;
   }
@@ -194,19 +195,17 @@ button {
     gap: 1em;
   }
 
-  fieldset {
+  main > fieldset {
     display: flex;
     flex: 1;
     flex-direction: column;
     min-width: 0;
   }
 
-  /* =================================
-     ADJUST SECTION SIZES HERE
-     ================================= */
+  /* ADJUST SECTION SIZES HERE */
 
   /* Add New Utang */
-  #addUtang {
+  main > fieldset:first-child {
     flex: 1;
   }
 
@@ -216,11 +215,9 @@ button {
   }
 
   /* Total Debt */
-  #totalDebt {
+  main > fieldset:last-child {
     flex: 1;
   }
-
-  /* ================================= */
 
   #loggers > fieldset {
     flex-direction: row;
@@ -233,18 +230,21 @@ button {
 
 /* MOBILE LAYOUT */
 @media only screen and (max-width: 600px) {
+
   .feedbackFieldset {
     font-size: 1.1dvh;
   }
 }
 
 @media (prefers-color-scheme: dark) {
+
   #aboutSection {
     background-color: #212121;
   }
 }
 
 @media (prefers-color-scheme: light) {
+
   #aboutSection {
     background-color: white;
     color: black;
@@ -282,16 +282,36 @@ button {
   border-radius: 6px;
   padding: 0.75rem;
   margin: 0.75rem 0;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.installment-plan:hover {
+  transform: scale(1.02);
+}
+
+.installment-plan.selected {
+  border: 2px solid #269B70;
 }
 
 .installment-plan p {
   margin: 0.35rem 0;
 }
 
-.installment-plan button {
-  margin-top: 0.5rem;
-}
-
 .installment-payments {
   overflow-wrap: anywhere;
+}
+
+.selected-plan {
+  border-left: 4px solid #269B70;
+  padding: 8px;
+  margin-top: 8px;
+}
+
+.selected-plan h6 {
+  margin-top: 0;
+}
+
+#selectedPlanMessage {
+  font-weight: bold;
 }
