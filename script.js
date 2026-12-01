@@ -325,26 +325,26 @@ function load() {
 
         <div>
 
-          <h5>Name: ${data[i].name}</h5>
+          <h4 style = "margin-top: 10px">Name: ${data[i].name}</h4>
 
-          <h6>Contact Number: ${data[i].contactnumber}</h6>
+          <p style = "font-size: 18px">Contact Number: ${data[i].contactnumber}</p>
 
-          <h6 id="borrowed">
+          <p style = "font-size: 18px" id="borrowed">
             Utang: <u>₱${Number(data[i].amount).toLocaleString("en-PH")}</u>
-          </h6>
+          </p>
 
-          <h6 id="borrowedDate">
+          <p style = "font-size: 18px" id="borrowedDate">
             Date: ${data[i].date}
-          </h6>
+          </p>
 
-          <h6>
+          <p style = "font-size: 18px">
             Description: ${data[i].description}
-          </h6>
+          </p>
 
-          <h6>
+          <p style = "font-size: 30px">
             Accumulated Debt:
             <u>₱${borrowerTotal.toLocaleString("en-PH")}</u>
-          </h6>
+          </p>
 
           ${selectedPlanHTML}
 
