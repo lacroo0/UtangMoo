@@ -384,15 +384,9 @@ function newUtang() {
 
 }
 
-
-// ============================================================
-// USER FEEDBACK FUNCTIONS
-// ============================================================
-
-const feedbackButton = document.getElementById("feedbackSubmit");
-
-function sendFeedback() {
-
+//USERFEEDBACK FUNCTIONS
+const feedbackButton = document.getElementById('feedbackSubmit');
+function sendFeedback(){
   const feedbackParams = {
 
     feedbackname: document.getElementById("feedbackname").value,
