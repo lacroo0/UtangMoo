@@ -23,6 +23,7 @@ localStorage.setItem("userData", JSON.stringify(data));
 let main = document.getElementById("main");
 
 const namer = document.getElementById("namer");
+const contactNumber = document.getElementById("contactNumber");
 const amount = document.getElementById("amount");
 const date = document.getElementById("date");
 const description = document.getElementById("description");
@@ -261,6 +262,8 @@ function load() {
 
           <h5>Name: ${data[i].name}</h5>
 
+          <h6>Contact Number: ${data[i].contactnumber}</h6>
+
           <h6 id="borrowed">
             Utang: <u>₱${Number(data[i].amount).toLocaleString("en-PH")}</u>
           </h6>
@@ -316,13 +319,14 @@ function newUtang() {
   onclick(addDebt, function () {
 
     const nameValue = namer.value.trim();
+    const contactNumberValue = contactNumber.value.trim();
     const amountValue = amount.value.trim();
     const dateValue = date.value.trim();
     const descValue = description.value.trim();
 
     // Validate required fields
 
-    if (!nameValue || !amountValue || !dateValue) {
+    if (!nameValue || !amountValue || !dateValue || !contactNumberValue) {
 
       alert("Please fill in all required fields!");
 
@@ -352,6 +356,7 @@ function newUtang() {
     const newEntry = {
 
       name: nameValue,
+      contactnumber: contactNumberValue,
       amount: Number(amountValue),
       date: dateValue,
       description: descValue,
@@ -376,6 +381,7 @@ function newUtang() {
     // Clear form after adding
 
     namer.value = "";
+    contactnumber.value = "";
     amount.value = "";
     date.value = "";
     description.value = "";
