@@ -166,7 +166,6 @@ function newUtang() {
   });
 }
 
-
 //USERFEEDBACK FUNCTIONS
 const feedbackButton = document.getElementById('feedbackSubmit');
 function sendFeedback(){
