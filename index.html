@@ -1,113 +1,232 @@
+
 <!DOCTYPE html>
 <html lang="en">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>Mangungutang Tracker</title>
+
+    <!-- CSS -->
     <link rel="stylesheet" href="styles.css">
-    <!-- Minified version -->
     <link rel="stylesheet" href="https://unpkg.com/simpledotcss/simple.min.css">
+    <link rel="stylesheet" href="https://unpkg.com/simpledotcss/simple.css">
 
     <!-- Google Fonts: Jersey 10 -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Jersey+10&display=swap" rel="stylesheet">
 
-    <!-- Space Mono - not yet used -->
+    <!-- Google Fonts: Space Mono -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
 
-    <!-- Un-minified version -->
-    <link rel="stylesheet" href="https://unpkg.com/simpledotcss/simple.css">
+    <!-- Favicon -->
     <link rel="icon" type="image/x-icon" href="./media/pavicon.ico">
 
-    <!-- emailJS -->
-    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js">
-    </script>
-    <script type="text/javascript">
+    <!-- EmailJS -->
+    <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+
+    <script>
         (function () {
             emailjs.init({
                 publicKey: "6kcpS3Q6h8mUv1kDK",
             });
         })();
     </script>
+
 </head>
 
 <body>
+
+    <!-- HEADER -->
     <header id="header">
-        <h2>Mangungutang Tracker</h2> <!--title-->
+
+        <h2>Mangungutang Tracker</h2>
+
         <h4>Listahan para sa mga MANGUNGUTANG!!!</h4>
-        <!-- <a href="fromAi.html">fromAi web</a> -->
+
         <br>
+
         <p id="aboutButton">ⓘ</p>
-        
+
+        <!-- ABOUT SECTION -->
         <div id="aboutSection">
+
             <h3>ABOUT</h3>
+
             <h4>Notice:</h4>
+
             <br>
+
             This website does not collect, store, or transmit any personal data to any server or third party.
 
             All information inputted or recorded here is stored locally in your browser and remains entirely on your
             device. The data is only visible and accessible to you, and you may delete it at any time using the provided
             options.
 
-            This site is built with privacy and transparency in mind, in accordance with the principles of <i><a
-                    href="https://privacy.gov.ph/data-privacy-act/">the Data
-                    Privacy Act of 2012 (RA 10173).</a></i>
+            This site is built with privacy and transparency in mind, in accordance with the principles of
+            <i>
+                <a href="https://privacy.gov.ph/data-privacy-act/">
+                    the Data Privacy Act of 2012 (RA 10173).
+                </a>
+            </i>
+
             <br>
+
             <div>
                 <h3>Developed by Albon, Caluya, Esguerra, Martinez, Ramos</h3>
             </div>
+
+            <!-- FEEDBACK SECTION -->
             <section>
+
                 <div>
+
                     <fieldset class="feedbackFieldset">
+
                         <legend>Comments & Suggestions</legend>
-                        <form action="">
-                            <label for="name">Name</label>
-                            <input id="feedbackname" type="text" name="name" placeholder="ex. chocoacocoa">
-                            <label for="email">email</label>
-                            <input id="feedbackemail" type="email" placeholder="user@user.com" id="commentatorEmail">
-                            <label for="userComment">Suggestion/Comment</label>
-                            <textarea name="userComment" id="feedbackFeedback"></textarea>
-                           
+
+                        <form id="feedbackForm">
+
+                            <label for="feedbackname">Name</label>
+
+                            <input
+                                id="feedbackname"
+                                type="text"
+                                name="name"
+                                placeholder="ex. chocoacocoa"
+                            >
+
+                            <label for="feedbackemail">Email</label>
+
+                            <input
+                                id="feedbackemail"
+                                type="email"
+                                placeholder="user@user.com"
+                                name="email"
+                            >
+
+                            <label for="feedbackFeedback">
+                                Suggestion/Comment
+                            </label>
+
+                            <textarea
+                                name="userComment"
+                                id="feedbackFeedback"
+                            ></textarea>
+
                         </form>
-                 <button id="feedbackSubmit">Submit</button>
+
+                        <button id="feedbackSubmit" type="button">
+                            Submit
+                        </button>
+
                     </fieldset>
+
                 </div>
+
             </section>
+
         </div>
+
     </header>
+
+
+    <!-- MAIN CONTENT -->
     <main id="main">
 
+        <!-- ADD NEW UTANG -->
         <fieldset>
-            <legend><b>Add New Utang</b></legend>
-            <form>
-                <label for="name">Name</label>
-                <input type="text" name="name" id="namer" required>
+
+            <legend>
+                <b>Add New Utang</b>
+            </legend>
+
+            <form id="debtForm">
+
+                <label for="namer">Name</label>
+
+                <input
+                    type="text"
+                    name="name"
+                    id="namer"
+                    required
+                >
+
                 <label for="amount">Amount (Peso/Php)</label>
-                <input type="number" name="amount" id="amount" required>
+
+                <input
+                    type="number"
+                    name="amount"
+                    id="amount"
+                    min="0.01"
+                    step="0.01"
+                    required
+                >
+
                 <label for="date">Date</label>
-                <input type="date" name="date" id="date" required>
+
+                <input
+                    type="date"
+                    name="date"
+                    id="date"
+                    required
+                >
+
                 <label for="description">Description</label>
-                <textarea name="description" id="description"></textarea>
 
-                <button id="addDebt">Add Debt</button>
-                <button id="clear">Clear</button>
+                <textarea
+                    name="description"
+                    id="description"
+                ></textarea>
+
+                <button id="addDebt" type="button">
+                    Add Debt
+                </button>
+
+                <button id="clear" type="button">
+                    Clear
+                </button>
+
             </form>
-        </fieldset>
-        <!-- <h5 id="totalDebt">Total Debt: ₱ </h5> -->
-        <fieldset>
-            <legend id="totalDebt"><i><b>Total Debt: ₱</b></i></legend>
-            <button id="deleteData">All Paid</button>
-            <div id="loggers">
-                <!-- this is where the utangs will be logged into -->
-            </div>
-        </fieldset>
-    </main>
-</body>
 
-<script src="script.js"></script>
+        </fieldset>
+
+
+        <!-- TOTAL DEBT AND BORROWING RECORDS -->
+        <fieldset>
+
+            <legend>
+                <i>
+                    <b>
+                        Total Debt:
+                        <span id="totalDebt">₱0.00</span>
+                    </b>
+                </i>
+            </legend>
+
+            <button id="deleteData" type="button">
+                All Paid
+            </button>
+
+            <!-- BORROWING RECORDS -->
+            <div id="loggers">
+
+                <!-- JavaScript displays borrowing records here -->
+
+            </div>
+
+        </fieldset>
+
+    </main>
+
+
+    <!-- JAVASCRIPT -->
+    <script src="script.js"></script>
+
+</body>
 
 </html>
