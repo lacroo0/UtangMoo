@@ -1,27 +1,34 @@
+
 * {
   margin-bottom: 0;
 }
+
 form {
   display: flex;
   flex-direction: column;
 }
+
 .logField {
   margin: 0;
   display: flex;
   justify-content: space-between;
   align-items: center;
 }
+
 .logField h5 {
   margin-top: 0;
 }
+
 main {
   margin-bottom: 10em;
 }
+
 footer {
   position: fixed;
   bottom: 0;
   width: 100vw;
 }
+
 .nyf {
   display: flex;
   flex-direction: column;
@@ -33,6 +40,7 @@ footer {
   width: 100vw;
   height: 100vh;
 }
+
 .nyf div {
   display: flex;
   justify-content: center;
@@ -40,7 +48,6 @@ footer {
   flex-direction: column;
   padding-block: 100vh;
   padding-inline: 20vw;
-  /* From https://css.glass */
   background: rgba(255, 255, 255, 0.2);
   border-radius: 16px;
   box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
@@ -48,42 +55,41 @@ footer {
   -webkit-backdrop-filter: blur(5px);
   border: 1px solid rgba(255, 255, 255, 0.3);
 }
+
 .nyf img {
   width: 60vmin;
 }
+
 .loggers {
   padding-top: 10px;
 }
 
-header h2{
-  font-family:'Jersey 10', 'Share Tech Mono', monospace;
-  font-size:clamp(65px, 16vw, 130px);
-  line-height:0.8;
-  letter-spacing:0.03em;
-  position:relative;
+header h2 {
+  font-family: 'Jersey 10', 'Share Tech Mono', monospace;
+  font-size: clamp(65px, 16vw, 130px);
+  line-height: 0.8;
+  letter-spacing: 0.03em;
+  position: relative;
 }
 
-header h4{
-  font-family:'Jersey 10', 'Share Tech Mono', monospace;
-  font-size:clamp(3px, 16vw, 25px);
-  line-height:0.1;
-  letter-spacing:0.07em;
-  position:relative;
+header h4 {
+  font-family: 'Jersey 10', 'Share Tech Mono', monospace;
+  font-size: clamp(3px, 16vw, 25px);
+  line-height: 0.1;
+  letter-spacing: 0.07em;
+  position: relative;
 }
 
-body{
+body {
   background-color: #0a0a0a;
   background-image: radial-gradient(
     circle,
-    rgba(255, 255, 255,0.12) 1px,
+    rgba(255, 255, 255, 0.12) 1px,
     transparent 1px
   );
-
   background-size: 22px 22px;
   background-attachment: fixed;
-
-  position:relative;
-
+  position: relative;
 }
 
 fieldset,
@@ -92,12 +98,12 @@ label,
 input,
 textarea,
 button {
-  font-family:'Jersey 10', 'Share Tech Mono', monospace;
+  font-family: 'Jersey 10', 'Share Tech Mono', monospace;
 }
+
 #aboutButton {
   cursor: pointer;
   font-size: 2em;
-  /* background-color: red; */
   width: fit-content;
   height: fit-content;
   position: absolute;
@@ -107,8 +113,9 @@ button {
   padding-inline: 10px;
   user-select: none;
 }
+
 #aboutSection {
-  font-family:'Jersey 10', 'Share Tech Mono', monospace;
+  font-family: 'Jersey 10', 'Share Tech Mono', monospace;
   position: fixed;
   height: 100vh;
   background: black;
@@ -122,7 +129,8 @@ button {
   border-right: solid white 5px;
   color: white;
 }
-#aboutSection > div{
+
+#aboutSection > div {
   display: flex;
   justify-content: center;
   align-items: center;
@@ -130,9 +138,8 @@ button {
   gap: 29px;
   padding-bottom: 50px;
 }
+
 #paidVerify > div {
-  /* From https://css.glass */
-  /* From https://css.glass */
   background: rgba(255, 255, 255, 0);
   box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
   backdrop-filter: blur(20px);
@@ -147,29 +154,34 @@ button {
   justify-content: center;
   align-items: center;
 }
+
 #paidVerify > div > div {
   width: fit-content;
   border: solid 5px black;
   border-radius: 10px;
   padding: 5px;
 }
+
 #paidVerify > div > div > span {
   display: flex;
   justify-content: center;
   align-items: center;
   flex-direction: column;
 }
+
+/* DESKTOP LAYOUT */
 @media only screen and (min-width: 1024px) {
-  #aboutSection{
+  #aboutSection {
     z-index: 99;
   }
-  body{
+
+  body {
     display: flex;
     flex-direction: row;
     overflow-x: hidden;
   }
+
   main {
-    /* background-color: red; */
     width: 100vw;
     position: sticky;
     right: 0;
@@ -179,39 +191,67 @@ button {
     flex-wrap: no-wrap;
     flex-grow: 1;
     padding: 2em;
+    gap: 1em;
   }
 
-  fieldset{
+  fieldset {
     display: flex;
-    flex: auto;
+    flex: 1;
     flex-direction: column;
+    min-width: 0;
   }
-  #loggers > fieldset{
+
+  /* =================================
+     ADJUST SECTION SIZES HERE
+     ================================= */
+
+  /* Add New Utang */
+  #addUtang {
+    flex: 1;
+  }
+
+  /* Installment Plan Generator */
+  #installmentGenerator {
+    flex: 0.7;
+  }
+
+  /* Total Debt */
+  #totalDebt {
+    flex: 1;
+  }
+
+  /* ================================= */
+
+  #loggers > fieldset {
     flex-direction: row;
   }
-  #aboutButton{
+
+  #aboutButton {
     font-size: 2em;
   }
 }
 
-@media only screen and (max-width: 600px){
-.feedbackFieldset{
-  font-size: 1.1dvh;
+/* MOBILE LAYOUT */
+@media only screen and (max-width: 600px) {
+  .feedbackFieldset {
+    font-size: 1.1dvh;
+  }
 }
-}
-@media (prefers-color-scheme: dark){
-  #aboutSection{
+
+@media (prefers-color-scheme: dark) {
+  #aboutSection {
     background-color: #212121;
   }
 }
-@media (prefers-color-scheme: light){
-  #aboutSection{
+
+@media (prefers-color-scheme: light) {
+  #aboutSection {
     background-color: white;
     color: black;
   }
 }
 
-/* Installment generator: small additions only; existing site styling is unchanged. */
+/* INSTALLMENT GENERATOR */
 #installmentGenerator {
   min-width: 0;
 }
