@@ -84,7 +84,7 @@ footer {
 #header::before {
   content: "";
   position: absolute;
-  inset: -5px; /* prevents blurred edges from showing */
+  inset: -5px;
   z-index: -1;
 
   background-image: url("./media/2.png");
@@ -213,6 +213,7 @@ button {
   margin: 0;
   padding-inline: 10px;
   user-select: none;
+  z-index: 1001;
 }
 
 /* =========================
@@ -221,25 +222,36 @@ button {
 
 #aboutSection {
   font-family: 'Jersey 10', 'Share Tech Mono', monospace;
+
   position: fixed;
+  top: 0;
+  left: 0;
+
+  width: 50vw;
+  max-width: 500px;
   height: 100vh;
   height: 100dvh;
-  background: black;
-  top: 0;
-  left: -50vw;
-  width: 50vw;
-  padding-inline: 20px;
+
+  padding: 20px;
   box-sizing: border-box;
-  text-align: justify;
-  transition: left 1s ease;
-  overflow-y: auto;
-  border-right: solid white 5px;
+
+  background: black;
   color: white;
-  z-index: 99999 !important;
+
+  text-align: justify;
+  overflow-y: auto;
+  overflow-x: hidden;
+
+  border-right: solid white 5px;
+
+  transform: translateX(-100%);
+  transition: transform 0.4s ease;
+
+  z-index: 99999;
 }
 
 #aboutSection.active {
-  left: 0;
+  transform: translateX(0);
 }
 
 #aboutSection > div {
@@ -353,7 +365,7 @@ button {
 
   #aboutSection {
     width: 70vw;
-    left: -70vw;
+    max-width: none;
   }
 }
 
@@ -377,26 +389,13 @@ button {
     height: 0.65em;
   }
 
-  /* No fixed top positioning for subtitle */
-
   .feedbackFieldset {
     font-size: 1.1dvh;
   }
 
   #aboutSection {
-    position: fixed !important;
-    top: 0;
-    left: -90vw !important;
     width: 90vw;
-    height: 100vh;
-    height: 100dvh;
-    box-sizing: border-box;
-    z-index: 99999 !important;
-    transition: left 1s ease;
-  }
-
-  #aboutSection.active {
-    left: 0 !important;
+    max-width: none;
   }
 }
 
@@ -407,6 +406,7 @@ button {
 @media (prefers-color-scheme: dark) {
   #aboutSection {
     background-color: #212121;
+    color: white;
   }
 }
 
@@ -546,4 +546,3 @@ main > fieldset {
     0 8px 32px rgba(0, 0, 0, 0.3),
     inset 0 1px 0 rgba(255, 255, 255, 0.08);
 }
-

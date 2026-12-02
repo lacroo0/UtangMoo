@@ -177,6 +177,7 @@ function setupEventListeners() {
 }
 
 
+
 // ============================================================
 // ABOUT SECTION
 // ============================================================
@@ -185,15 +186,7 @@ function about() {
 
   aboutButton.addEventListener("click", function () {
 
-    if (aboutSection.style.left !== "0vw") {
-
-      aboutSection.style.left = "0vw";
-
-    } else {
-
-      aboutSection.style.left = "-50vw";
-
-    }
+    aboutSection.classList.toggle("active");
 
   });
 
