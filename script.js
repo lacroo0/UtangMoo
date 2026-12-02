@@ -325,7 +325,7 @@ function load() {
 
         <div>
 
-          <h4 style = "margin-top: 10px">Name: ${data[i].name}</h4>
+          <h4 style = "margin-top: 10px; ">Name: ${data[i].name}</h4>
 
           <p style = "font-size: 18px">Contact Number: ${data[i].contactnumber}</p>
 

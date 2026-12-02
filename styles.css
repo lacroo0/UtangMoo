@@ -64,21 +64,112 @@ footer {
   padding-top: 10px;
 }
 
-header h2 {
-  font-family: 'Jersey 10', 'Share Tech Mono', monospace;
-  font-size: clamp(65px, 16vw, 130px);
-  line-height: 0.8;
-  letter-spacing: 0.03em;
+/* =========================
+   HEADER
+========================= */
+
+#header {
   position: relative;
+  isolation: isolate;
+  width: 100%;
+  max-width: 100000px;
+  min-height: 180px;
+  margin: 0 auto;
+  padding: 10px 20px;
+  box-sizing: border-box;
+  text-align: center;
+  z-index: 1000;
 }
 
-header h4 {
-  font-family: 'Jersey 10', 'Share Tech Mono', monospace;
-  font-size: clamp(3px, 16vw, 25px);
-  line-height: 0.1;
-  letter-spacing: 0.07em;
-  position: relative;
+#header::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: url("./media/2.png");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  opacity: 0.9;
+  z-index: -1;
 }
+
+/* UTANGMOO TITLE */
+
+#header h1 {
+  display: block !important;
+  position: relative;
+  left: 50%;
+  transform: translateX(-50%);
+
+  font-family: 'Jersey 10', 'Share Tech Mono', monospace;
+  color: #ffb32f;
+  font-size: clamp(56px, 16vw, 180px);
+  line-height: 1;
+  letter-spacing: 0.03em;
+
+  white-space: nowrap;
+  width: max-content;
+  max-width: 100%;
+
+  margin: 30px 0 0 !important;
+  top: auto;
+  text-align: center;
+}
+
+/* COIN LOGO */
+
+.coin-logo {
+  display: inline-block;
+  position: relative;
+  margin-left: -0.05em;
+  vertical-align: middle;
+}
+
+.coin-logo img {
+  display: inline-block;
+  height: 0.65em;
+  width: auto;
+  max-width: none;
+  object-fit: contain;
+  opacity: 1;
+  vertical-align: -0.12em;
+}
+
+/* LAST LETTER O */
+
+.last-o {
+  display: inline-block;
+  position: relative;
+  margin-left: -0.013em;
+  top: clamp(2px, 0.4vw, 7px);
+}
+
+/* HEADER SUBTITLE */
+
+#header h4 {
+  font-family: 'Jersey 10', 'Share Tech Mono', monospace;
+  color: #ffb32f;
+
+  font-size: clamp(13px, 3vw, 25px);
+  line-height: 1.2;
+  letter-spacing: clamp(0.02em, 0.5vw, 0.07em);
+
+  position: relative;
+  top: auto;
+
+  width: 100%;
+  box-sizing: border-box;
+  padding: 0 8px;
+
+  text-align: center;
+  white-space: normal;
+
+  margin: 10px auto 0;
+}
+
+/* =========================
+   BODY BACKGROUND
+========================= */
 
 body {
   background-color: #0a0a0a;
@@ -92,6 +183,10 @@ body {
   position: relative;
 }
 
+/* =========================
+   FONTS
+========================= */
+
 fieldset,
 legend,
 label,
@@ -100,6 +195,10 @@ textarea,
 button {
   font-family: 'Jersey 10', 'Share Tech Mono', monospace;
 }
+
+/* =========================
+   ABOUT BUTTON
+========================= */
 
 #aboutButton {
   cursor: pointer;
@@ -114,20 +213,31 @@ button {
   user-select: none;
 }
 
+/* =========================
+   ABOUT / FEEDBACK PANEL
+========================= */
+
 #aboutSection {
   font-family: 'Jersey 10', 'Share Tech Mono', monospace;
   position: fixed;
   height: 100vh;
+  height: 100dvh;
   background: black;
   top: 0;
   left: -50vw;
   width: 50vw;
   padding-inline: 20px;
+  box-sizing: border-box;
   text-align: justify;
-  transition: 1s;
-  overflow: auto;
+  transition: left 1s ease;
+  overflow-y: auto;
   border-right: solid white 5px;
   color: white;
+  z-index: 99999 !important;
+}
+
+#aboutSection.active {
+  left: 0;
 }
 
 #aboutSection > div {
@@ -138,6 +248,10 @@ button {
   gap: 29px;
   padding-bottom: 50px;
 }
+
+/* =========================
+   PAID VERIFICATION
+========================= */
 
 #paidVerify > div {
   background: rgba(255, 255, 255, 0);
@@ -169,12 +283,11 @@ button {
   flex-direction: column;
 }
 
-/* DESKTOP LAYOUT */
-@media only screen and (min-width: 1024px) {
+/* =========================
+   DESKTOP LAYOUT
+========================= */
 
-  #aboutSection {
-    z-index: 99;
-  }
+@media only screen and (min-width: 1024px) {
 
   body {
     display: flex;
@@ -189,7 +302,7 @@ button {
     margin: 0;
     display: flex;
     justify-content: space-between;
-    flex-wrap: no-wrap;
+    flex-wrap: nowrap;
     flex-grow: 1;
     padding: 2em;
     gap: 1em;
@@ -202,19 +315,17 @@ button {
     min-width: 0;
   }
 
-  /* ADJUST SECTION SIZES HERE */
-
-  /* Add New Utang */
+  /* ADD NEW UTANG */
   main > fieldset:first-child {
     flex: 1;
   }
 
-  /* Installment Plan Generator */
+  /* INSTALLMENT PLAN GENERATOR */
   #installmentGenerator {
     flex: 0.7;
   }
 
-  /* Total Debt */
+  /* TOTAL DEBT */
   main > fieldset:last-child {
     flex: 1;
   }
@@ -228,30 +339,86 @@ button {
   }
 }
 
-/* MOBILE LAYOUT */
+/* =========================
+   TABLET LAYOUT
+========================= */
+
+@media (min-width: 601px) and (max-width: 1023px) {
+
+  #header h1 {
+    font-size: clamp(70px, 14vw, 140px);
+  }
+
+  #aboutSection {
+    width: 70vw;
+    left: -70vw;
+  }
+}
+
+/* =========================
+   MOBILE LAYOUT
+========================= */
+
 @media only screen and (max-width: 600px) {
+
+  #header {
+    padding: 15px 8px;
+    min-height: 140px;
+  }
+
+  #header h1 {
+    font-size: clamp(45px, 15vw, 90px);
+    letter-spacing: 0;
+  }
+
+  .coin-logo img {
+    height: 0.65em;
+  }
+
+  /* No fixed top positioning for subtitle */
 
   .feedbackFieldset {
     font-size: 1.1dvh;
   }
+
+  #aboutSection {
+    position: fixed !important;
+    top: 0;
+    left: -90vw !important;
+    width: 90vw;
+    height: 100vh;
+    height: 100dvh;
+    box-sizing: border-box;
+    z-index: 99999 !important;
+    transition: left 1s ease;
+  }
+
+  #aboutSection.active {
+    left: 0 !important;
+  }
 }
 
-@media (prefers-color-scheme: dark) {
+/* =========================
+   COLOR SCHEME
+========================= */
 
+@media (prefers-color-scheme: dark) {
   #aboutSection {
     background-color: #212121;
   }
 }
 
 @media (prefers-color-scheme: light) {
-
   #aboutSection {
     background-color: white;
     color: black;
   }
 }
 
-/* INSTALLMENT GENERATOR */
+/* =========================
+   INSTALLMENT GENERATOR
+========================= */
+
 #installmentGenerator {
   min-width: 0;
 }
@@ -314,4 +481,49 @@ button {
 
 #selectedPlanMessage {
   font-weight: bold;
+}
+
+/* =========================
+   FINAL BACKGROUND SETTINGS
+========================= */
+
+html,
+body {
+  background-color: #0c0c0c !important;
+}
+
+body {
+  position: relative;
+  isolation: isolate;
+  background: none !important;
+}
+
+/* GIF BACKGROUND */
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  background-image: url("./media/bg.gif");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  opacity: 0.4;
+}
+
+/* DOTS BACKGROUND */
+
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background-image: radial-gradient(
+    circle,
+    rgba(255, 255, 255, 0.12) 1px,
+    transparent 1px
+  );
+  background-size: 22px 22px;
+  pointer-events: none;
 }
