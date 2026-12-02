@@ -184,9 +184,17 @@ function setupEventListeners() {
 
 function about() {
 
+  // OPEN / TOGGLE ABOUT SECTION
   aboutButton.addEventListener("click", function () {
 
     aboutSection.classList.toggle("active");
+
+  });
+
+  // CLOSE ABOUT SECTION
+  closeAbout.addEventListener("click", function () {
+
+    aboutSection.classList.remove("active");
 
   });
 
