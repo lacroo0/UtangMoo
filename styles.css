@@ -84,13 +84,16 @@ footer {
 #header::before {
   content: "";
   position: absolute;
-  inset: 0;
+  inset: -5px; /* prevents blurred edges from showing */
+  z-index: -1;
+
   background-image: url("./media/2.png");
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
+
+  filter: blur(3px);
   opacity: 0.9;
-  z-index: -1;
 }
 
 /* UTANGMOO TITLE */
@@ -527,3 +530,21 @@ body::after {
   background-size: 22px 22px;
   pointer-events: none;
 }
+
+/* =========================
+   GLASSMORPHISM SECTIONS
+========================= */
+
+main > fieldset {
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 16px;
+
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(15px);
+
+  box-shadow:
+    0 8px 32px rgba(0, 0, 0, 0.3),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
