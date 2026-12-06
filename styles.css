@@ -69,51 +69,55 @@ footer {
 ========================= */
 
 #header {
-  position: relative;
-  isolation: isolate;
-  width: 100%;
-  max-width: 100000px;
-  min-height: 180px;
-  margin: 0 auto;
-  padding: 10px 20px;
-  box-sizing: border-box;
-  text-align: center;
-  z-index: 1000;
+    position: relative;
+    isolation: isolate;
+    width: 100%;
+    min-height: 130px;
+    margin: 0 auto;
+    padding: 5px 20px;
+    box-sizing: border-box;
+    text-align: center;
+    z-index: 1000;
 }
 
 #header::before {
-  content: "";
-  position: absolute;
-  inset: -5px;
-  z-index: -1;
+    content: "";
+    position: absolute;
+    inset: -5px;
+    z-index: -1;
 
-  background-image: url("./media/2.png");
-  background-size: cover;
-  background-position: center;
-  background-repeat: no-repeat;
+    background:
+        linear-gradient(
+            rgba(15, 15, 15, 0.75),
+            rgba(15, 15, 15, 0.75)
+        ),
+        url("./media/2.png");
 
-  opacity: 0.9;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
 }
 
 /* UTANGMOO TITLE */
 
 #header h1 {
-  display: block !important;
+  display: flex !important;
   position: relative;
   left: 50%;
   transform: translateX(-50%);
 
-  font-family: 'Jersey 10', 'Share Tech Mono', monospace;
-  color: #ffb32f;
-  font-size: clamp(56px, 16vw, 180px);
+  font-family: 'Changa One', sans-serif;
+  color: #ffec4e;
+  font-size: clamp(45px, 10vw, 110px);
   line-height: 1;
-  letter-spacing: 0.03em;
+  letter-spacing: 0.02em;
+  font-weight: 800;
 
   white-space: nowrap;
   width: max-content;
   max-width: 100%;
 
-  margin: 30px 0 0 !important;
+  margin: 10px 0 0 !important;
   top: auto;
   text-align: center;
 }
@@ -121,15 +125,17 @@ footer {
 /* COIN LOGO */
 
 .coin-logo {
-  display: inline-block;
-  position: relative;
-  margin-left: -0.05em;
-  vertical-align: middle;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0;
+    transform: translateY(5px);
 }
+
 
 .coin-logo img {
   display: inline-block;
-  height: 0.65em;
+  height: 0.85em;
   width: auto;
   max-width: none;
   object-fit: contain;
@@ -140,19 +146,21 @@ footer {
 /* LAST LETTER O */
 
 .last-o {
-  display: inline-block;
-  position: relative;
-  margin-left: -0.013em;
-  top: clamp(2px, 0.4vw, 7px);
+    display: inline-block;
+    position: relative;
+    margin: 0;
+    line-height: 1;
+    transform: translateY(-2px);
 }
 
 /* HEADER SUBTITLE */
 
 #header h4 {
-  font-family: 'Jersey 10', 'Share Tech Mono', monospace;
-  color: #ffb32f;
+  font-family: 'Changa One', sans-serif;
+  color: #ffec4e;
+  font-weight: 700;
 
-  font-size: clamp(13px, 3vw, 25px);
+  font-size: clamp(12px, 2vw, 20px);
   line-height: 1.2;
   letter-spacing: clamp(0.02em, 0.5vw, 0.07em);
 
@@ -166,7 +174,7 @@ footer {
   text-align: center;
   white-space: normal;
 
-  margin: 10px auto 0;
+  margin: 5px auto 0;
 }
 
 /* =========================
@@ -261,6 +269,30 @@ button {
   flex-direction: column;
   gap: 29px;
   padding-bottom: 50px;
+}
+
+/* CLOSE ABOUT BUTTON */
+
+#closeAbout {
+    position: sticky;
+    top: 0;
+    float: right;
+
+    font-family: Arial, sans-serif;
+    font-size: 28px;
+
+    background: transparent;
+    color: inherit;
+    border: none;
+
+    padding: 5px 12px;
+    margin: 0;
+    cursor: pointer;
+}
+
+#closeAbout:hover {
+    background: rgba(255, 255, 255, 0.15);
+    transform: none;
 }
 
 /* =========================
@@ -376,17 +408,20 @@ button {
 @media only screen and (max-width: 600px) {
 
   #header {
-    padding: 15px 8px;
-    min-height: 140px;
+        min-height: 110px;
+        padding: 10px 8px;
   }
 
   #header h1 {
-    font-size: clamp(45px, 15vw, 90px);
-    letter-spacing: 0;
+        font-size: clamp(40px, 12vw, 70px);
+  }
+
+  #header h4 {
+        font-size: clamp(11px, 3vw, 16px);
   }
 
   .coin-logo img {
-    height: 0.65em;
+    height: 0.85em;
   }
 
   .feedbackFieldset {

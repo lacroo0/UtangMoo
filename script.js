@@ -48,6 +48,7 @@ let loggers = document.getElementById("loggers");
 let header = document.getElementById("header");
 let aboutSection = document.getElementById("aboutSection");
 let aboutButton = document.getElementById("aboutButton");
+let closeAbout = document.getElementById("closeAbout");
 
 // Installment generator elements
 const installmentBorrower = document.getElementById("installmentBorrower");
@@ -184,13 +185,22 @@ function setupEventListeners() {
 
 function about() {
 
+  // OPEN / TOGGLE ABOUT SECTION
   aboutButton.addEventListener("click", function () {
 
     aboutSection.classList.toggle("active");
 
   });
 
+  // CLOSE ABOUT SECTION
+  closeAbout.addEventListener("click", function () {
+
+    aboutSection.classList.remove("active");
+
+  });
+
 }
+
 
 
 // ============================================================
@@ -931,3 +941,4 @@ generateInstallmentsButton.addEventListener(
   "click",
   generateInstallmentPlans
 );
+
