@@ -1,4 +1,4 @@
-<!--LATEST FROM LUIS-->
+
 <!DOCTYPE html>
 <html lang="en">
 
@@ -19,10 +19,10 @@
 
   <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
 
-    <!-- Changa One -->
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Changa+One:ital@0;1&display=swap" rel="stylesheet">
+  <!-- Changa One -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Changa+One:ital@0;1&display=swap" rel="stylesheet">
 
   <!-- Favicon -->
   <link rel="icon" type="image/x-icon" href="./media/iconn.png">
@@ -64,74 +64,44 @@
   <div id="aboutSection">
 
     <button id="closeAbout" type="button" aria-label="Close About section">
-        &times;
+      &times;
     </button>
 
     <h3>ABOUT</h3>
-    <h4 style="font-size: 80px;">Notice:</h4>
 
-    <br>
+    <h4 class="aboutHeading">Notice:</h4>
 
-    This website does not collect, store, or transmit any personal data to any server or third party.
+    <p class="aboutText">
+      This website does not collect, store, or transmit any personal data to any server or third party.
 
-    All information inputted or recorded here is stored locally in your browser and remains entirely on your
-    device. The data is only visible and accessible to you, and you may delete it at any time using the provided
-    options.
+      All information inputted or recorded here is stored locally in your browser and remains entirely on your
+      device. The data is only visible and accessible to you, and you may delete it at any time using the provided
+      options.
 
-    This site is built with privacy and transparency in mind, in accordance with the principles of
+      This site is built with privacy and transparency in mind, in accordance with the principles of
 
-    <i>
-      <a href="https://privacy.gov.ph/data-privacy-act/">
-        the Data Privacy Act of 2012 (RA 10173).
-      </a>
-    </i>
+      <i>
+        <a href="https://privacy.gov.ph/data-privacy-act/">
+          the Data Privacy Act of 2012 (RA 10173).
+        </a>
+      </i>
+    </p>
 
-    <br>
+    <h4 class="aboutHeading">Problem Description:</h4>
+
+    <p class="aboutText">
+      Small-scale creditors—such as sari-sari store owners, market vendors, and individual lenders—often rely on manual, handwritten records to track customer debts, payments, and remaining balances, which can lead to disorganization and computation errors. UtangMoo addresses this by providing a centralized, web-based digital debt management system that simplifies recording individual and multiple debt entries, monitors transaction histories, updates remaining balances, and automatically generates valid installment payment plans based on a borrower’s total unpaid debt and user-specified installment amounts.
+    </p>
+
+    <h4 class="aboutHeading">Explanation:</h4>
+
+    <p class="aboutText">
+      UtangMoo computes accumulated balances and generates repayment plans using two Discrete Structures concepts: Recursive Definition and Combinations. To calculate a borrower's total debt, the system recursively adds each unpaid debt record to the sum of the previous records until no records remain, ensuring balances update automatically as debts are added or paid. For the Installment Plan Generator, the system repeatedly subtracts available user-specified installment amounts from the remaining debt until the balance reaches zero within the maximum number of payments, allowing repeated installment amounts while ensuring rearranged payment orders are not counted as duplicate combinations.
+    </p>
 
     <div>
       <h3>Developed by Albon, Caluya, Esguerra, Martinez, Ramos</h3>
     </div>
-
-    <!-- FEEDBACK SECTION -->
-    <section>
-      <div>
-        <fieldset class="feedbackFieldset">
-
-          <legend>Comments & Suggestions</legend>
-
-          <form id="feedbackForm">
-
-            <label for="feedbackname">Name</label>
-            <input
-              id="feedbackname"
-              type="text"
-              name="name"
-              placeholder="ex. chocoacocoa"
-            >
-
-            <label for="feedbackemail">Email</label>
-            <input
-              id="feedbackemail"
-              type="email"
-              placeholder="user@user.com"
-              name="email"
-            >
-
-            <label for="feedbackFeedback">Suggestion/Comment</label>
-            <textarea
-              name="userComment"
-              id="feedbackFeedback"
-            ></textarea>
-
-          </form>
-
-          <button id="feedbackSubmit" type="button">
-            Submit
-          </button>
-
-        </fieldset>
-      </div>
-    </section>
 
   </div>
 
@@ -254,4 +224,5 @@
   <script src="script.js"></script>
 
 </body>
+
 </html>

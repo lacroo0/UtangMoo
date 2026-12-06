@@ -1,3 +1,4 @@
+
 // <!--LATEST FROM LUIS-->
 // ============================================================
 // LOCAL STORAGE
@@ -176,7 +177,6 @@ function setupEventListeners() {
   });
 
 }
-
 
 
 // ============================================================
@@ -870,49 +870,6 @@ function generateInstallmentPlans() {
   });
 
 }
-
-
-// ============================================================
-// USER FEEDBACK FUNCTIONS
-// ============================================================
-
-const feedbackButton = document.getElementById("feedbackSubmit");
-
-function sendFeedback() {
-
-  const feedbackParams = {
-
-    feedbackname: document.getElementById("feedbackname").value,
-
-    feedbackemail: document.getElementById("feedbackemail").value,
-
-    feedbackFeedback: document.getElementById("feedbackFeedback").value
-
-  };
-
-  emailjs.send("service_rr839h4", "template_g0j8rc3", feedbackParams)
-
-    .then(() => {
-
-      alert("Thank you for your feedback!");
-
-    })
-
-    .catch(error => {
-
-      console.error("Feedback sending failed:", error);
-
-      alert("Unable to send feedback. Please try again.");
-
-    });
-
-}
-
-feedbackButton.addEventListener("click", () => {
-
-  sendFeedback();
-
-});
 
 
 // ============================================================

@@ -1,4 +1,4 @@
-<!--LATEST FROM LUIS-->
+
 * {
   margin-bottom: 0;
 }
@@ -69,33 +69,33 @@ footer {
 ========================= */
 
 #header {
-    position: relative;
-    isolation: isolate;
-    width: 100%;
-    min-height: 130px;
-    margin: 0 auto;
-    padding: 5px 20px;
-    box-sizing: border-box;
-    text-align: center;
-    z-index: 1000;
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  min-height: 130px;
+  margin: 0 auto;
+  padding: 5px 20px;
+  box-sizing: border-box;
+  text-align: center;
+  z-index: 1000;
 }
 
 #header::before {
-    content: "";
-    position: absolute;
-    inset: -5px;
-    z-index: -1;
+  content: "";
+  position: absolute;
+  inset: -5px;
+  z-index: -1;
 
-    background:
-        linear-gradient(
-            rgba(15, 15, 15, 0.75),
-            rgba(15, 15, 15, 0.75)
-        ),
-        url("./media/2.png");
+  background:
+    linear-gradient(
+      rgba(15, 15, 15, 0.75),
+      rgba(15, 15, 15, 0.75)
+    ),
+    url("./media/2.png");
 
-    background-size: cover;
-    background-position: center;
-    background-repeat: no-repeat;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
 }
 
 /* UTANGMOO TITLE */
@@ -125,11 +125,11 @@ footer {
 /* COIN LOGO */
 
 .coin-logo {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    margin: 0;
-    transform: translateY(5px);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0;
+  transform: translateY(5px);
 }
 
 .coin-logo img {
@@ -145,11 +145,11 @@ footer {
 /* LAST LETTER O */
 
 .last-o {
-    display: inline-block;
-    position: relative;
-    margin: 0;
-    line-height: 1;
-    transform: translateY(-2px);
+  display: inline-block;
+  position: relative;
+  margin: 0;
+  line-height: 1;
+  transform: translateY(-2px);
 }
 
 /* HEADER SUBTITLE */
@@ -224,7 +224,7 @@ button {
 }
 
 /* =========================
-   ABOUT / FEEDBACK PANEL
+   ABOUT SECTION
 ========================= */
 
 #aboutSection {
@@ -261,6 +261,26 @@ button {
   transform: translateX(0);
 }
 
+/* ABOUT SECTION HEADINGS */
+
+#aboutSection .aboutHeading {
+  font-family: inherit;
+  font-size: 80px;
+  line-height: 1;
+  margin-top: 20px;
+  margin-bottom: 10px;
+}
+
+/* ABOUT SECTION TEXT */
+
+#aboutSection .aboutText {
+  font-family: inherit;
+  font-size: inherit;
+  line-height: inherit;
+  text-align: justify;
+  margin: 0 0 20px 0;
+}
+
 #aboutSection > div {
   display: flex;
   justify-content: center;
@@ -273,25 +293,25 @@ button {
 /* CLOSE ABOUT BUTTON */
 
 #closeAbout {
-    position: sticky;
-    top: 0;
-    float: right;
+  position: sticky;
+  top: 0;
+  float: right;
 
-    font-family: Arial, sans-serif;
-    font-size: 28px;
+  font-family: Arial, sans-serif;
+  font-size: 28px;
 
-    background: transparent;
-    color: inherit;
-    border: none;
+  background: transparent;
+  color: inherit;
+  border: none;
 
-    padding: 5px 12px;
-    margin: 0;
-    cursor: pointer;
+  padding: 5px 12px;
+  margin: 0;
+  cursor: pointer;
 }
 
 #closeAbout:hover {
-    background: rgba(255, 255, 255, 0.15);
-    transform: none;
+  background: rgba(255, 255, 255, 0.15);
+  transform: none;
 }
 
 /* =========================
@@ -407,8 +427,8 @@ button {
 @media only screen and (max-width: 600px) {
 
   #header {
-        min-height: 110px;
-        padding: 10px 8px;
+    min-height: 110px;
+    padding: 10px 8px;
   }
 
   #header h1 {
