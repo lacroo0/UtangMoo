@@ -1,4 +1,4 @@
-
+// <!--LATEST FROM LUIS-->
 // ============================================================
 // LOCAL STORAGE
 // ============================================================
@@ -48,6 +48,7 @@ let loggers = document.getElementById("loggers");
 let header = document.getElementById("header");
 let aboutSection = document.getElementById("aboutSection");
 let aboutButton = document.getElementById("aboutButton");
+let closeAbout = document.getElementById("closeAbout");
 
 // Installment generator elements
 const installmentBorrower = document.getElementById("installmentBorrower");
@@ -177,23 +178,24 @@ function setupEventListeners() {
 }
 
 
+
 // ============================================================
 // ABOUT SECTION
 // ============================================================
 
 function about() {
 
+  // OPEN / TOGGLE ABOUT SECTION
   aboutButton.addEventListener("click", function () {
 
-    if (aboutSection.style.left !== "0vw") {
+    aboutSection.classList.toggle("active");
 
-      aboutSection.style.left = "0vw";
+  });
 
-    } else {
+  // CLOSE ABOUT SECTION
+  closeAbout.addEventListener("click", function () {
 
-      aboutSection.style.left = "-50vw";
-
-    }
+    aboutSection.classList.remove("active");
 
   });
 
@@ -325,7 +327,7 @@ function load() {
 
         <div>
 
-          <h4 style = "margin-top: 10px">Name: ${data[i].name}</h4>
+          <h4 style = "margin-top: 10px; ">Name: ${data[i].name}</h4>
 
           <p style = "font-size: 18px">Contact Number: ${data[i].contactnumber}</p>
 

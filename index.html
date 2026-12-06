@@ -1,4 +1,4 @@
-
+<!--LATEST FROM LUIS-->
 <!DOCTYPE html>
 <html lang="en">
 
@@ -12,18 +12,20 @@
   <link rel="stylesheet" href="https://unpkg.com/simpledotcss/simple.min.css">
   <link rel="stylesheet" href="https://unpkg.com/simpledotcss/simple.css">
 
-  <!-- Google Fonts: Jersey 10 -->
+  <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Jersey+10&display=swap" rel="stylesheet">
 
-  <!-- Google Fonts: Space Mono -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
 
+    <!-- Changa One -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Changa+One:ital@0;1&display=swap" rel="stylesheet">
+
   <!-- Favicon -->
-  <link rel="icon" type="image/x-icon" href="./media/pavicon.ico">
+  <link rel="icon" type="image/x-icon" href="./media/iconn.png">
 
   <!-- EmailJS -->
   <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
@@ -42,7 +44,12 @@
   <!-- HEADER -->
   <header id="header">
 
-    <h2>UtangMoo</h2>
+    <h1 class="site-title">
+      UtangM<span class="coin-logo">
+        <img src="./media/iconn.png" alt="O">
+      </span><span class="last-o">O</span>
+    </h1>
+
     <h4 style="font-size: clamp(14px, 4vw, 25px);">
       Listahan para sa mga MANGUNGUTANG!!!
     </h4>
@@ -51,77 +58,82 @@
 
     <p id="aboutButton">ⓘ</p>
 
-    <!-- ABOUT SECTION -->
-    <div id="aboutSection">
-
-      <h3>ABOUT</h3>
-      <h4>Notice:</h4>
-
-      <br>
-
-      This website does not collect, store, or transmit any personal data to any server or third party.
-
-      All information inputted or recorded here is stored locally in your browser and remains entirely on your
-      device. The data is only visible and accessible to you, and you may delete it at any time using the provided
-      options.
-
-      This site is built with privacy and transparency in mind, in accordance with the principles of
-
-      <i>
-        <a href="https://privacy.gov.ph/data-privacy-act/">
-          the Data Privacy Act of 2012 (RA 10173).
-        </a>
-      </i>
-
-      <br>
-
-      <div>
-        <h3>Developed by Albon, Caluya, Esguerra, Martinez, Ramos</h3>
-      </div>
-
-      <!-- FEEDBACK SECTION -->
-      <section>
-        <div>
-          <fieldset class="feedbackFieldset">
-
-            <legend>Comments & Suggestions</legend>
-
-            <form id="feedbackForm">
-
-              <label for="feedbackname">Name</label>
-              <input
-                id="feedbackname"
-                type="text"
-                name="name"
-                placeholder="ex. chocoacocoa"
-              >
-
-              <label for="feedbackemail">Email</label>
-              <input
-                id="feedbackemail"
-                type="email"
-                placeholder="user@user.com"
-                name="email"
-              >
-
-              <label for="feedbackFeedback">Suggestion/Comment</label>
-              <textarea
-                name="userComment"
-                id="feedbackFeedback"
-              ></textarea>
-
-            </form>
-
-            <button id="feedbackSubmit" type="button">
-              Submit
-            </button>
-
-          </fieldset>
-        </div>
-      </section>
-
-    </div>
   </header>
+
+  <!-- ABOUT SECTION: OUTSIDE HEADER -->
+  <div id="aboutSection">
+
+    <button id="closeAbout" type="button" aria-label="Close About section">
+        &times;
+    </button>
+
+    <h3>ABOUT</h3>
+    <h4 style="font-size: 80px;">Notice:</h4>
+
+    <br>
+
+    This website does not collect, store, or transmit any personal data to any server or third party.
+
+    All information inputted or recorded here is stored locally in your browser and remains entirely on your
+    device. The data is only visible and accessible to you, and you may delete it at any time using the provided
+    options.
+
+    This site is built with privacy and transparency in mind, in accordance with the principles of
+
+    <i>
+      <a href="https://privacy.gov.ph/data-privacy-act/">
+        the Data Privacy Act of 2012 (RA 10173).
+      </a>
+    </i>
+
+    <br>
+
+    <div>
+      <h3>Developed by Albon, Caluya, Esguerra, Martinez, Ramos</h3>
+    </div>
+
+    <!-- FEEDBACK SECTION -->
+    <section>
+      <div>
+        <fieldset class="feedbackFieldset">
+
+          <legend>Comments & Suggestions</legend>
+
+          <form id="feedbackForm">
+
+            <label for="feedbackname">Name</label>
+            <input
+              id="feedbackname"
+              type="text"
+              name="name"
+              placeholder="ex. chocoacocoa"
+            >
+
+            <label for="feedbackemail">Email</label>
+            <input
+              id="feedbackemail"
+              type="email"
+              placeholder="user@user.com"
+              name="email"
+            >
+
+            <label for="feedbackFeedback">Suggestion/Comment</label>
+            <textarea
+              name="userComment"
+              id="feedbackFeedback"
+            ></textarea>
+
+          </form>
+
+          <button id="feedbackSubmit" type="button">
+            Submit
+          </button>
+
+        </fieldset>
+      </div>
+    </section>
+
+  </div>
 
   <!-- MAIN CONTENT -->
   <main id="main">
@@ -136,52 +148,22 @@
       <form id="debtForm">
 
         <label for="namer">Name</label>
-        <input
-          type="text"
-          name="name"
-          id="namer"
-          required
-        >
+        <input type="text" name="name" id="namer" required>
 
         <label for="contactNumber">Contact Number</label>
-        <input
-          type="text"
-          name="contactNumber"
-          id="contactNumber"
-          required
-        >
+        <input type="text" name="contactNumber" id="contactNumber" required>
 
         <label for="amount">Utang (Peso/Php)</label>
-        <input
-          type="number"
-          name="amount"
-          id="amount"
-          min="0.01"
-          step="0.01"
-          required
-        >
+        <input type="number" name="amount" id="amount" min="0.01" step="0.01" required>
 
         <label for="date">Date</label>
-        <input
-          type="date"
-          name="date"
-          id="date"
-          required
-        >
+        <input type="date" name="date" id="date" required>
 
         <label for="description">Description</label>
-        <textarea
-          name="description"
-          id="description"
-        ></textarea>
+        <textarea name="description" id="description"></textarea>
 
-        <button id="addDebt" type="button">
-          Add Debt
-        </button>
-
-        <button id="clear" type="button">
-          Clear
-        </button>
+        <button id="addDebt" type="button">Add Debt</button>
+        <button id="clear" type="button">Clear</button>
 
       </form>
     </fieldset>
@@ -260,7 +242,6 @@
         All Paid
       </button>
 
-      <!-- BORROWING RECORDS -->
       <div id="loggers">
         <!-- JavaScript displays borrowing records here -->
       </div>
