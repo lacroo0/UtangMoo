@@ -1,4 +1,4 @@
-
+<!--LATEST FROM LUIS-->
 * {
   margin-bottom: 0;
 }
@@ -131,7 +131,6 @@ footer {
     margin: 0;
     transform: translateY(5px);
 }
-
 
 .coin-logo img {
   display: inline-block;
@@ -413,11 +412,8 @@ button {
   }
 
   #header h1 {
-        font-size: clamp(40px, 12vw, 70px);
-  }
-
-  #header h4 {
-        font-size: clamp(11px, 3vw, 16px);
+    font-size: clamp(40px, 12vw, 70px);
+    letter-spacing: 0;
   }
 
   .coin-logo img {
